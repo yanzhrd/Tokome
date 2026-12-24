@@ -473,3 +473,15 @@ body {
     transition: background-color 0.18s ease;
 }
 .cs-action:hover { background: rgba(99, 102, 241, 0.32); }
+
+/* Akun, profil, dan DOMPETME */
+.profile-tab { background: rgba(15, 23, 42, 0.9); border-color: rgba(51, 65, 85, 0.9); color: #cbd5e1; }
+.profile-tab.is-active { background: rgba(79, 70, 229, 0.35); border-color: rgba(129, 140, 248, 0.7); color: #fff; }
+.pay-option:has(input:checked) { border-color: rgba(251, 191, 36, 0.7); background: rgba(251, 191, 36, 0.06); }
+.pay-option.is-disabled { opacity: 0.55; cursor: not-allowed; }
+.account-avatar { width: 1.5rem; height: 1.5rem; border-radius: 9999px; object-fit: cover; }
+#btn-account-label { max-width: 7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 420px) {
+    #btn-open-track span { display: none; }
+    #btn-open-track { padding-left: 0.65rem; padding-right: 0.65rem; }
+}

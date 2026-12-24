@@ -567,6 +567,7 @@
             label.textContent = item.available
                 ? `Lanjut ke Pembayaran — ${formatRupiah(item.price)}`
                 : 'Belum Tersedia untuk Dibeli';
+            if (typeof updatePaymentChoice === 'function') updatePaymentChoice();
         }
     }
 
@@ -708,18 +709,23 @@
 
         const btn = document.getElementById('btn-proceed-checkout');
         const label = document.getElementById('btn-checkout-label');
+        const payMethod = selectedPayMethod();
         state.isSubmitting = true;
         btn.disabled = true;
-        label.innerHTML = '<span class="tokome-spinner" aria-hidden="true"></span><span>Menghubungkan ke iPaymu...</span>';
+        label.innerHTML = '<span class="tokome-spinner" aria-hidden="true"></span><span>' + (payMethod === 'dompetme' ? 'Memproses pembayaran DOMPETME...' : 'Menghubungkan ke iPaymu...') + '</span>';
 
         try {
+            const headers = { 'Content-Type': 'application/json' };
+            if (account.loggedIn && account.csrf) headers['X-CSRF-Token'] = account.csrf;
             const res = await fetch('api/checkout.php', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                credentials: 'same-origin',
+                headers,
                 body: JSON.stringify({
                     product: state.selectedProduct.id,
                     item: state.selectedItem.name,
-                    target: targetId
+                    target: targetId,
+                    payment_method: payMethod
                 })
             });
 
@@ -730,6 +736,13 @@
                 throw new SyntaxError('Invalid JSON');
             }
 
+            if (res.status === 401 || res.status === 403) {
+                await loadAccount();
+            }
+            if (data && data.code === 'insufficient_balance') {
+                if (account.user && typeof data.balance === 'number') account.user.balance = data.balance;
+                updatePaymentChoice();
+            }
             if (!res.ok || !data || !data.redirect_url) {
                 throw new Error((data && data.error) || 'Checkout gagal. Silakan coba lagi.');
             }
@@ -1217,11 +1230,375 @@
         promoRestartAuto();
     }
 
+
+    // === AKUN GOOGLE, PROFIL, DAN DOMPET DOMPETME ===
+    const account = { loaded: false, googleEnabled: false, clientId: null, loggedIn: false, csrf: null, user: null, gisReady: false, profileTab: 'orders' };
+
+    function escapeHtml(v) {
+        return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function formatTanggal(iso) {
+        if (!iso) return '-';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '-';
+        return d.toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    async function accountFetch(url, options) {
+        const opts = Object.assign({ credentials: 'same-origin', cache: 'no-store' }, options || {});
+        opts.headers = Object.assign({}, opts.headers || {});
+        if (account.loggedIn && account.csrf && (opts.method || 'GET').toUpperCase() !== 'GET') {
+            opts.headers['X-CSRF-Token'] = account.csrf;
+        }
+        const res = await fetch(url, opts);
+        let data = null;
+        try { data = await res.json(); } catch (_) { data = null; }
+        return { res, data };
+    }
+
+    function renderAccountArea() {
+        const btn = document.getElementById('btn-account');
+        const label = document.getElementById('btn-account-label');
+        if (!btn || !label) return;
+        btn.querySelector('img.account-avatar')?.remove();
+        if (account.loggedIn && account.user) {
+            const first = (account.user.name || account.user.email || 'Profil').split(/\s+/)[0];
+            label.textContent = first;
+            if (account.user.picture) {
+                const img = document.createElement('img');
+                img.src = account.user.picture;
+                img.alt = '';
+                img.referrerPolicy = 'no-referrer';
+                img.className = 'account-avatar';
+                img.addEventListener('error', () => img.remove());
+                btn.insertBefore(img, label);
+                btn.querySelector('svg')?.classList.add('hidden');
+            }
+            btn.title = 'Profil & DOMPETME · Saldo ' + formatRupiah(account.user.balance);
+        } else {
+            label.textContent = 'Masuk';
+            btn.querySelector('svg')?.classList.remove('hidden');
+            btn.title = 'Masuk dengan Google';
+        }
+        updatePaymentChoice();
+    }
+
+    async function loadAccount() {
+        try {
+            const { res, data } = await accountFetch('api/me.php');
+            if (res.ok && data) {
+                account.googleEnabled = !!data.google_enabled;
+                account.clientId = data.google_client_id || null;
+                account.loggedIn = !!data.logged_in;
+                account.csrf = data.csrf || null;
+                account.user = data.user || null;
+            }
+        } catch (_) {
+            // Endpoint akun tidak tersedia: website tetap berjalan sebagai tamu.
+        }
+        account.loaded = true;
+        renderAccountArea();
+    }
+
+    function setLoginMessage(msg) {
+        const el = document.getElementById('login-message');
+        if (!el) return;
+        el.textContent = msg || '';
+        el.classList.toggle('hidden', !msg);
+    }
+
+    function loadGis() {
+        return new Promise((resolve) => {
+            if (window.google && window.google.accounts && window.google.accounts.id) return resolve(true);
+            let s = document.querySelector('script[data-gis]');
+            if (!s) {
+                s = document.createElement('script');
+                s.src = 'https://accounts.google.com/gsi/client';
+                s.async = true;
+                s.defer = true;
+                s.dataset.gis = '1';
+                document.head.appendChild(s);
+            }
+            s.addEventListener('load', () => resolve(!!(window.google && window.google.accounts && window.google.accounts.id)));
+            s.addEventListener('error', () => resolve(false));
+            setTimeout(() => resolve(!!(window.google && window.google.accounts && window.google.accounts.id)), 8000);
+        });
+    }
+
+    async function handleGoogleCredential(response) {
+        const credential = response && response.credential;
+        if (!credential) {
+            setLoginMessage('Login Google dibatalkan atau gagal.');
+            return;
+        }
+        setLoginMessage('Memverifikasi login...');
+        try {
+            const { res, data } = await accountFetch('api/google_login.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ credential })
+            });
+            if (!res.ok || !data || !data.logged_in) {
+                throw new Error((data && data.error) || 'Login Google gagal. Silakan coba lagi.');
+            }
+            account.loggedIn = true;
+            account.csrf = data.csrf || null;
+            account.user = data.user || null;
+            closeLoginModal();
+            renderAccountArea();
+            showToast('Berhasil masuk. Selamat datang, ' + ((account.user && account.user.name) || '') + '!', 'success');
+        } catch (e) {
+            setLoginMessage(e && e.message ? e.message : 'Login Google gagal. Silakan coba lagi.');
+        }
+    }
+
+    async function openLoginModal() {
+        const m = document.getElementById('login-modal');
+        if (!m) return;
+        m.classList.remove('hidden');
+        setLoginMessage('');
+        const wrap = document.getElementById('google-btn-wrap');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        if (!account.loaded) await loadAccount();
+        if (!account.googleEnabled || !account.clientId) {
+            setLoginMessage('Login Google belum diatur. Anda tetap bisa membeli tanpa login.');
+            return;
+        }
+        setLoginMessage('Memuat tombol Google...');
+        const ok = await loadGis();
+        if (!ok) {
+            setLoginMessage('Tombol Google tidak dapat dimuat. Periksa koneksi Anda lalu coba lagi.');
+            return;
+        }
+        setLoginMessage('');
+        try {
+            if (!account.gisReady) {
+                window.google.accounts.id.initialize({
+                    client_id: account.clientId,
+                    callback: handleGoogleCredential,
+                    ux_mode: 'popup',
+                    auto_select: false
+                });
+                account.gisReady = true;
+            }
+            window.google.accounts.id.renderButton(wrap, { theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', locale: 'id', width: 260 });
+        } catch (_) {
+            setLoginMessage('Tombol Google tidak dapat ditampilkan.');
+        }
+    }
+
+    function closeLoginModal() {
+        document.getElementById('login-modal')?.classList.add('hidden');
+    }
+
+    function badgeClass(kind) {
+        if (kind === 'sent' || kind === 'paid' || kind === 'credited') return 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30';
+        if (kind === 'processing' || kind === 'pending') return 'text-cyan-300 bg-cyan-500/10 border-cyan-500/30';
+        if (kind === 'manual' || kind === 'ipaymu_refunded' || kind === 'reversed') return 'text-amber-300 bg-amber-500/10 border-amber-500/30';
+        if (kind === 'failed') return 'text-rose-300 bg-rose-500/10 border-rose-500/30';
+        return 'text-slate-300 bg-slate-800 border-slate-700';
+    }
+
+    function badge(kind, text) {
+        return '<span class="inline-block px-2 py-0.5 rounded-md border text-[11px] font-semibold ' + badgeClass(kind) + '">' + escapeHtml(text) + '</span>';
+    }
+
+    function setProfileTab(tab) {
+        account.profileTab = tab;
+        ['orders', 'refunds', 'wallet'].forEach(t => {
+            document.getElementById('profile-' + t)?.classList.toggle('hidden', t !== tab);
+            document.getElementById('profile-tab-' + t)?.classList.toggle('is-active', t === tab);
+        });
+    }
+
+    function renderProfile(data) {
+        const u = data.user || {};
+        account.user = u;
+        renderAccountArea();
+        const nameEl = document.getElementById('profile-name');
+        const emailEl = document.getElementById('profile-email');
+        const balEl = document.getElementById('profile-balance');
+        if (nameEl) nameEl.textContent = u.name || '-';
+        if (emailEl) emailEl.textContent = u.email || '-';
+        if (balEl) balEl.textContent = formatRupiah(u.balance);
+
+        const photo = document.getElementById('profile-photo');
+        const fb = document.getElementById('profile-photo-fallback');
+        if (fb) fb.textContent = (u.name || u.email || '?').trim().charAt(0).toUpperCase() || '?';
+        if (photo && fb) {
+            if (u.picture) {
+                photo.onload = () => { photo.classList.remove('hidden'); fb.classList.add('hidden'); };
+                photo.onerror = () => { photo.classList.add('hidden'); fb.classList.remove('hidden'); };
+                photo.src = u.picture;
+            } else {
+                photo.classList.add('hidden');
+                fb.classList.remove('hidden');
+            }
+        }
+
+        const ordersEl = document.getElementById('profile-orders');
+        const refundsEl = document.getElementById('profile-refunds');
+        const walletEl = document.getElementById('profile-wallet');
+        const orders = Array.isArray(data.orders) ? data.orders : [];
+        const refunds = Array.isArray(data.refunds) ? data.refunds : [];
+        const ledger = Array.isArray(data.ledger) ? data.ledger : [];
+
+        if (ordersEl) {
+            ordersEl.innerHTML = orders.length ? orders.map(o => `
+                <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="font-mono font-semibold text-slate-200">${escapeHtml(o.id)}</span>
+                        <span class="text-slate-500">${escapeHtml(formatTanggal(o.created))}</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-slate-300">
+                        <div><div class="text-slate-500">Produk</div><div class="font-semibold text-slate-100 break-words">${escapeHtml(o.product_name)}</div></div>
+                        <div><div class="text-slate-500">Nominal</div><div class="font-semibold text-slate-100 break-words">${escapeHtml(o.item)}</div></div>
+                        <div><div class="text-slate-500">Tujuan</div><div class="font-semibold text-slate-100 break-words">${escapeHtml(o.target)}</div></div>
+                        <div><div class="text-slate-500">Total</div><div class="font-extrabold text-emerald-400">${escapeHtml(formatRupiah(o.total))}</div></div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mt-2.5">
+                        ${badge(o.payment_status, 'Pembayaran: ' + o.payment_label)}
+                        ${badge(o.fulfillment_status, 'Pengiriman: ' + o.fulfillment_label)}
+                        ${badge(o.refund_status, 'Refund: ' + o.refund_label)}
+                    </div>
+                </div>`).join('') : '<p class="text-xs text-slate-400">Belum ada pembelian yang tercatat di akun ini.</p>';
+        }
+
+        if (refundsEl) {
+            refundsEl.innerHTML = refunds.length ? refunds.map(r => `
+                <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-mono font-semibold text-slate-200">${escapeHtml(r.order_id)}</span>
+                        <span class="text-slate-500">${escapeHtml(formatTanggal(r.at))}</span>
+                    </div>
+                    <div class="mt-1.5 text-slate-300 break-words">${escapeHtml(r.product_name)} · ${escapeHtml(r.item)}</div>
+                    <div class="mt-1.5 flex flex-wrap items-center gap-2">
+                        <span class="font-extrabold text-emerald-400">${escapeHtml(formatRupiah(r.amount))}</span>
+                        ${badge(r.status, r.label)}
+                    </div>
+                </div>`).join('') : '<p class="text-xs text-slate-400">Belum ada refund.</p>';
+        }
+
+        if (walletEl) {
+            const typeLabel = { refund: 'Refund masuk', payment: 'Pembayaran pesanan', reversal: 'Penarikan refund' };
+            walletEl.innerHTML = ledger.length ? ledger.map(e => `
+                <div class="rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="font-semibold text-slate-100">${escapeHtml(typeLabel[e.type] || e.note || e.type)}</div>
+                        <div class="text-slate-500 font-mono">${escapeHtml(e.order_id)} · ${escapeHtml(formatTanggal(e.created))}</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-extrabold ${Number(e.amount) >= 0 ? 'text-emerald-400' : 'text-rose-300'}">${Number(e.amount) >= 0 ? '+' : '-'}${escapeHtml(formatRupiah(Math.abs(Number(e.amount) || 0)))}</div>
+                        <div class="text-slate-500">Saldo ${escapeHtml(formatRupiah(e.balance_after))}</div>
+                    </div>
+                </div>`).join('') : '<p class="text-xs text-slate-400">Belum ada mutasi saldo DOMPETME.</p>';
+        }
+    }
+
+    async function openProfileModal() {
+        if (!account.loggedIn) {
+            openLoginModal();
+            return;
+        }
+        const m = document.getElementById('profile-modal');
+        if (!m) return;
+        m.classList.remove('hidden');
+        setProfileTab(account.profileTab || 'orders');
+        const msg = document.getElementById('profile-message');
+        if (msg) msg.textContent = 'Memuat data profil...';
+        try {
+            const { res, data } = await accountFetch('api/profile.php');
+            if (res.status === 401) {
+                account.loggedIn = false;
+                account.user = null;
+                account.csrf = null;
+                renderAccountArea();
+                m.classList.add('hidden');
+                openLoginModal();
+                return;
+            }
+            if (!res.ok || !data || !data.user) throw new Error((data && data.error) || 'Profil tidak dapat dimuat.');
+            renderProfile(data);
+            if (msg) msg.textContent = '';
+        } catch (e) {
+            if (msg) msg.textContent = (e && e.message) || 'Profil tidak dapat dimuat.';
+        }
+    }
+
+    function closeProfileModal() {
+        document.getElementById('profile-modal')?.classList.add('hidden');
+    }
+
+    async function logoutAccount() {
+        try {
+            await accountFetch('api/logout.php', { method: 'POST' });
+        } catch (_) {}
+        account.loggedIn = false;
+        account.user = null;
+        account.csrf = null;
+        try { window.google?.accounts?.id?.disableAutoSelect?.(); } catch (_) {}
+        closeProfileModal();
+        renderAccountArea();
+        showToast('Anda telah keluar.', 'success');
+    }
+
+    function selectedPayMethod() {
+        const el = document.querySelector('input[name="pay-method"]:checked');
+        return el && el.value === 'dompetme' && account.loggedIn ? 'dompetme' : 'ipaymu';
+    }
+
+    function updatePaymentChoice() {
+        const box = document.getElementById('modal-payment-choice');
+        const guest = document.getElementById('modal-guest-note');
+        if (!box) return;
+        const logged = !!(account.loggedIn && account.user);
+        box.classList.toggle('hidden', !logged);
+        if (guest) guest.classList.toggle('hidden', logged || !account.loaded);
+        if (!logged) {
+            const ip = document.querySelector('input[name="pay-method"][value="ipaymu"]');
+            if (ip) ip.checked = true;
+        } else {
+            const bal = Number(account.user.balance) || 0;
+            const price = state.selectedItem && state.selectedItem.available ? Number(state.selectedItem.price) || 0 : 0;
+            const info = document.getElementById('pay-dompetme-info');
+            const warn = document.getElementById('pay-dompetme-warning');
+            const dm = document.querySelector('input[name="pay-method"][value="dompetme"]');
+            const enough = price > 0 && bal >= price;
+            if (info) info.textContent = 'Saldo: ' + formatRupiah(bal);
+            if (dm) {
+                dm.disabled = !enough;
+                if (!enough && dm.checked) {
+                    dm.checked = false;
+                    const ip = document.querySelector('input[name="pay-method"][value="ipaymu"]');
+                    if (ip) ip.checked = true;
+                }
+            }
+            document.getElementById('pay-option-dompetme')?.classList.toggle('is-disabled', !enough);
+            if (warn) {
+                warn.textContent = enough ? '' : 'Saldo DOMPETME tidak cukup untuk nominal ini. Silakan bayar dengan iPaymu.';
+                warn.classList.toggle('hidden', enough);
+            }
+        }
+        updateWalletButtonLabel();
+    }
+
+    function updateWalletButtonLabel() {
+        const label = document.getElementById('btn-checkout-label');
+        const item = state.selectedItem;
+        if (!label || !item || state.isSubmitting || !item.available) return;
+        if (selectedPayMethod() === 'dompetme') {
+            label.textContent = 'Bayar dengan DOMPETME — ' + formatRupiah(item.price);
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         initDefaultAvailability();
         renderCatalog();
         initPromoBanners();
         syncProductsFromServer();
+        loadAccount();
 
         // Category tabs
         document.querySelectorAll('.cat-tab').forEach(tab => {
@@ -1320,6 +1697,33 @@
                     showToast('Produk ini sedang belum tersedia.', 'error');
                 }
             }
+        });
+
+        // Akun, profil, DOMPETME
+        document.getElementById('btn-account')?.addEventListener('click', () => {
+            if (account.loggedIn) openProfileModal(); else openLoginModal();
+        });
+        document.getElementById('login-close')?.addEventListener('click', closeLoginModal);
+        document.getElementById('login-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'login-modal') closeLoginModal();
+        });
+        document.getElementById('profile-close')?.addEventListener('click', closeProfileModal);
+        document.getElementById('profile-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'profile-modal') closeProfileModal();
+        });
+        document.getElementById('profile-refresh')?.addEventListener('click', openProfileModal);
+        document.getElementById('btn-logout')?.addEventListener('click', logoutAccount);
+        document.getElementById('profile-tab-orders')?.addEventListener('click', () => setProfileTab('orders'));
+        document.getElementById('profile-tab-refunds')?.addEventListener('click', () => setProfileTab('refunds'));
+        document.getElementById('profile-tab-wallet')?.addEventListener('click', () => setProfileTab('wallet'));
+        document.getElementById('modal-login-link')?.addEventListener('click', openLoginModal);
+        document.querySelectorAll('input[name="pay-method"]').forEach(r => r.addEventListener('change', () => {
+            updateModalFooter();
+        }));
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            closeLoginModal();
+            closeProfileModal();
         });
 
         // Footer "Contact Us" opens the existing CS AI chat
