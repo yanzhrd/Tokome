@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="assets/style.css?v=13">
+    <link rel="stylesheet" href="assets/style.css?v=14">
 </head>
 <body class="min-h-screen flex flex-col bg-[#070B14] text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
 
@@ -44,6 +44,15 @@
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
+                <div id="account-area" class="flex items-center">
+                    <button id="btn-account" type="button" aria-haspopup="dialog"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 hover:border-indigo-500/50 transition">
+                        <svg aria-hidden="true" class="w-4 h-4 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 7.5a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a7.5 7.5 0 0115 0"/>
+                        </svg>
+                        <span id="btn-account-label">Masuk</span>
+                    </button>
+                </div>
                 <button id="btn-open-track" type="button"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 hover:border-indigo-500/50 transition">
                     <svg aria-hidden="true" class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -271,6 +280,24 @@
 
             <!-- Modal Sticky Footer -->
             <div class="px-5 py-4 sm:px-6 border-t border-slate-800 bg-slate-900/95 shrink-0">
+                    <div id="modal-payment-choice" class="hidden mb-3">
+                        <div class="text-xs font-semibold text-slate-200 mb-2">Metode Pembayaran</div>
+                        <div class="grid gap-2">
+                            <label class="pay-option flex items-start gap-2.5 rounded-xl border border-slate-700 bg-slate-950/70 px-3.5 py-2.5 cursor-pointer text-xs">
+                                <input type="radio" name="pay-method" value="ipaymu" checked class="mt-0.5 accent-amber-400">
+                                <span><span class="block font-semibold text-slate-100">iPaymu</span><span class="block text-slate-400">QRIS, VA, E-Wallet, atau Kartu di halaman aman iPaymu.</span></span>
+                            </label>
+                            <label id="pay-option-dompetme" class="pay-option flex items-start gap-2.5 rounded-xl border border-slate-700 bg-slate-950/70 px-3.5 py-2.5 cursor-pointer text-xs">
+                                <input type="radio" name="pay-method" value="dompetme" class="mt-0.5 accent-amber-400">
+                                <span><span class="block font-semibold text-slate-100">Saldo DOMPETME</span><span id="pay-dompetme-info" class="block text-slate-400">Saldo: Rp 0</span></span>
+                            </label>
+                        </div>
+                        <p id="pay-dompetme-warning" class="hidden mt-2 text-xs text-amber-300"></p>
+                    </div>
+
+                    <div id="modal-guest-note" class="hidden mb-3 rounded-xl bg-slate-950/70 border border-slate-800 px-3.5 py-2.5 text-xs text-slate-400">
+                        <button type="button" id="modal-login-link" class="text-cyan-300 hover:text-cyan-200 underline underline-offset-2 font-semibold">Masuk dengan Google</button> agar pesanan tercatat di profil dan refund transaksi yang gagal dikirim masuk ke DOMPETME.
+                    </div>
                 <div class="flex items-center justify-between text-xs mb-3">
                     <span class="text-slate-400">Total Pembayaran</span>
                     <span id="modal-selected-price" class="text-base font-extrabold text-emerald-400">Rp 0</span>
@@ -309,6 +336,68 @@
             </form>
 
             <div id="track-result" class="hidden mt-4"></div>
+        </div>
+    </div>
+
+    <!-- Login Google Modal -->
+    <div id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title"
+        class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+        <div class="bg-slate-900 border-t sm:border border-slate-700/90 rounded-t-3xl sm:rounded-3xl w-full max-w-sm p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="login-modal-title" class="font-bold text-base sm:text-lg text-white">Masuk ke TOKOME</h3>
+                <button id="login-close" type="button" aria-label="Tutup login"
+                    class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-lg leading-none transition">✕</button>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">Masuk dengan akun Google untuk melihat profil, riwayat pembelian dan refund, serta memakai dompet DOMPETME. Anda tetap bisa membeli tanpa login.</p>
+            <div id="google-btn-wrap" class="flex justify-center min-h-[44px]"></div>
+            <p id="login-message" class="hidden mt-3 text-xs text-center text-amber-300"></p>
+        </div>
+    </div>
+
+    <!-- Profil Modal -->
+    <div id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title"
+        class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+        <div class="bg-slate-900 border-t sm:border border-slate-700/90 rounded-t-3xl sm:rounded-3xl w-full max-w-3xl shadow-2xl flex flex-col max-h-[92vh]">
+            <div class="px-5 py-4 sm:px-6 border-b border-slate-800 flex items-center justify-between shrink-0">
+                <h3 id="profile-modal-title" class="font-bold text-base sm:text-lg text-white">Profil Saya</h3>
+                <div class="flex items-center gap-2">
+                    <button id="profile-refresh" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Muat Ulang</button>
+                    <button id="profile-close" type="button" aria-label="Tutup profil"
+                        class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-lg leading-none transition">✕</button>
+                </div>
+            </div>
+            <div class="px-5 py-4 sm:px-6 overflow-y-auto space-y-5 flex-1">
+                <div class="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img id="profile-photo" src="" alt="Foto profil Google" referrerpolicy="no-referrer" class="hidden w-14 h-14 rounded-full border border-slate-700 object-cover shrink-0">
+                        <div id="profile-photo-fallback" class="w-14 h-14 rounded-full bg-indigo-600/40 border border-indigo-400/40 flex items-center justify-center text-xl font-bold text-white shrink-0">?</div>
+                        <div class="min-w-0">
+                            <div id="profile-name" class="font-bold text-white truncate"></div>
+                            <div id="profile-email" class="text-xs text-slate-400 truncate"></div>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-gradient-to-r from-emerald-600/25 to-cyan-600/20 border border-emerald-500/30 px-4 py-3 sm:min-w-[220px]">
+                        <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Dompet DOMPETME</div>
+                        <div id="profile-balance" class="text-xl font-extrabold text-white">Rp 0</div>
+                        <div class="text-[11px] text-slate-400">Saldo refund bisa dipakai untuk pembelian berikutnya.</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex gap-2 mb-3" role="tablist">
+                        <button type="button" id="profile-tab-orders" class="profile-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition" role="tab">Riwayat Pembelian</button>
+                        <button type="button" id="profile-tab-refunds" class="profile-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition" role="tab">Riwayat Refund</button>
+                        <button type="button" id="profile-tab-wallet" class="profile-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition" role="tab">Mutasi DOMPETME</button>
+                    </div>
+                    <p id="profile-message" class="text-xs text-slate-400 mb-2"></p>
+                    <div id="profile-orders" class="space-y-2.5"></div>
+                    <div id="profile-refunds" class="hidden space-y-2.5"></div>
+                    <div id="profile-wallet" class="hidden space-y-2"></div>
+                </div>
+            </div>
+            <div class="px-5 py-3 sm:px-6 border-t border-slate-800 flex justify-end shrink-0">
+                <button id="btn-logout" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600/20 hover:bg-rose-600/30 text-rose-200 border border-rose-500/40 transition">Keluar</button>
+            </div>
         </div>
     </div>
 
@@ -400,6 +489,6 @@
         </div>
     </footer>
 
-    <script src="assets/app.js?v=13" defer></script>
+    <script src="assets/app.js?v=14" defer></script>
 </body>
 </html>

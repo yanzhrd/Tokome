@@ -49,3 +49,37 @@ Pembayaran tetap tercatat `paid` pada semua kasus di atas. Status pengiriman int
 5. **Cek format customer_no**: kolom `'customer_no'` mengatur cara ID pembeli dikirim (`as_is`, `digits`, `id_zone_concat`, `id_zone_paren`, `id_only`). Format Mobile Legends dan game lain berbeda per produk/seller, jadi cocokkan dengan keterangan produk di Digiflazz.
 6. **Webhook (opsional, disarankan)**: di **Atur Koneksi > API > Webhook**, isi URL `https://domainanda.com/api/digiflazz_webhook.php` dan isi **Secret** dengan nilai yang sama seperti `digiflazz_webhook_secret`. Webhook memperbarui pesanan yang masih Pending menjadi Sukses/Gagal. Tanpa secret, webhook ditolak. Digiflazz mengirim webhook dari IP 52.74.250.133.
 7. **Uji coba**: dengan `digiflazz_testing => true`, Digiflazz hanya menerima SKU dan nomor uji dari halaman Test Case Digiflazz (misalnya buyer_sku_code `xld10`). Untuk menguji alur, isi sementara satu nominal dengan SKU uji tersebut. Setelah berhasil, kembalikan SKU asli, ganti API Key ke Production, lalu ubah `digiflazz_testing => false`.
+
+## Login dengan Google, Profil, dan Dompet DOMPETME
+
+Pengunjung tetap bisa membeli tanpa login (checkout tamu tidak berubah). Pengguna yang login dengan Google mendapatkan:
+
+- **Profil Saya** (tombol nama akun di navbar): nama, email, foto profil Google, saldo DOMPETME, **Riwayat Pembelian** (kode pesanan, produk, nominal, tujuan, total, status pembayaran, status pengiriman, status refund), **Riwayat Refund**, dan **Mutasi DOMPETME**.
+- **DOMPETME**: dompet internal. Jika pesanan milik pengguna login sudah dibayar tetapi produk **dipastikan gagal dikirim** oleh Digiflazz (status pengiriman `failed`), total pesanan dikembalikan ke saldo DOMPETME, satu kali per pesanan. Saldo bisa dipakai untuk membayar pesanan berikutnya bila saldo mencukupi seluruh harga.
+
+Aturan refund DOMPETME:
+
+| Kejadian | Hasil |
+| --- | --- |
+| Pesanan pengguna login, dibayar, Digiflazz melaporkan Gagal | Total pesanan masuk ke DOMPETME (sekali) |
+| Status pengiriman manual, unknown, pending, atau sending | Tidak ada refund otomatis (produk mungkin masih terkirim); ditangani seperti sebelumnya |
+| iPaymu melaporkan pembayaran di-refund | Dicatat di riwayat refund sebagai "Dikembalikan oleh iPaymu"; tidak ditambah ke DOMPETME karena dana kembali lewat iPaymu |
+| Pesanan yang sudah direfund ke DOMPETME lalu dilaporkan Sukses oleh Digiflazz | Refund ditarik kembali bila saldo masih cukup; bila tidak, dicatat di `tokome_orders/dompetme.log` untuk diperiksa admin |
+| Pesanan tamu (tanpa login) | Tidak masuk dompet mana pun; tetap ditandai Perlu Bantuan seperti sebelumnya |
+
+Pembayaran dengan DOMPETME hanya bisa untuk seluruh harga. Jika saldo kurang, website memberi tahu dan pembeli tetap bisa membayar lewat iPaymu (tidak ada pembayaran campuran). Jika pesanan yang dibayar dengan DOMPETME gagal dikirim, saldonya dikembalikan ke DOMPETME satu kali.
+
+Data pengguna, sesi, dan saldo disimpan di folder `tokome_users/` dan `tokome_sessions/` satu tingkat di atas `public_html`, di samping `tokome_config.php`. Jangan unggah folder ini ke `public_html`. Kejadian dompet dicatat di `tokome_orders/dompetme.log`.
+
+### Langkah Pengaturan Login Google
+1. Buka `https://console.cloud.google.com/` dan buat atau pilih sebuah project.
+2. Buka **Google Auth Platform** (sebelumnya "OAuth consent screen"). Isi nama aplikasi (misalnya TOKOME), email dukungan, dan email kontak. Jika diminta memilih audience, pilih **External**, lalu publikasikan aplikasi agar semua akun Google bisa masuk.
+3. Buka **Clients** (Kredensial > Buat Kredensial > ID klien OAuth), pilih jenis aplikasi **Web application**.
+4. Pada **Authorized JavaScript origins**, tambahkan alamat website tanpa garis miring di akhir, misalnya `https://domainanda.com` (dan `https://www.domainanda.com` bila website juga dibuka dengan www). Tidak perlu mengisi Authorized redirect URIs untuk tombol login ini.
+5. Salin **Client ID** (bentuknya seperti `...apps.googleusercontent.com`). Client ID bukan rahasia. Jangan taruh Client secret di website ini; fitur ini tidak memakainya.
+6. Di `tokome_config.php` (satu tingkat di atas `public_html`), isi `'google_client_id'` dengan Client ID tersebut. Contoh ada di `api/config.example.php`.
+7. Login Google membutuhkan HTTPS dan server harus bisa mengakses `https://www.googleapis.com/oauth2/v3/certs` untuk memeriksa token.
+
+Jika `google_client_id` belum diisi, tombol Masuk menampilkan "Login Google belum diatur" dan seluruh fitur lain tetap berjalan.
+
+Catatan: DOMPETME hanya menerima saldo dari refund. Tidak ada fitur isi ulang saldo.
