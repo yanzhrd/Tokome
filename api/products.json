@@ -1,0 +1,419 @@
+{
+  "pubgm": {
+    "name": "PUBG Mobile",
+    "items": {
+      "30 UC": 7500,
+      "60 UC": 15000,
+      "300 + 25 UC": 75000,
+      "600 + 60 UC": 150000,
+      "1500 + 300 UC": 375000,
+      "3000 + 850 UC": 750000,
+      "6000 + 2100 UC": 1500000,
+      "Royale Pass Pack": 150000,
+      "Elite Pass Plus": 365000
+    }
+  },
+  "mlbb": {
+    "name": "Mobile Legends",
+    "items": {
+      "5 Diamonds": 1500,
+      "19 Diamonds": 5500,
+      "44 Diamonds": 12000,
+      "86 Diamonds": 21500,
+      "172 Diamonds": 42500,
+      "257 Diamonds": 63500,
+      "344 Diamonds": 85000,
+      "514 Diamonds": 127000,
+      "706 Diamonds": 170000,
+      "1412 Diamonds": 339000,
+      "2010 Diamonds": 568313,
+      "4830 Diamonds": 1365146,
+      "6030 Diamonds": 1710712,
+      "10050 Diamonds": 2848309,
+      "21330 Diamonds": 6036272,
+      "Weekly Diamond Pass": 28000,
+      "Twilight Pass": 150000
+    }
+  },
+  "ff": {
+    "name": "Free Fire",
+    "items": {
+      "5 Diamonds": 1000,
+      "12 Diamonds": 2000,
+      "50 Diamonds": 7500,
+      "70 Diamonds": 10000,
+      "140 Diamonds": 20000,
+      "355 Diamonds": 50000,
+      "720 Diamonds": 100000,
+      "1450 Diamonds": 200000,
+      "2180 Diamonds": 300000,
+      "3640 Diamonds": 500000,
+      "7290 Diamonds": 1000000,
+      "36500 Diamonds": 5000000,
+      "73100 Diamonds": 10000000,
+      "Membership Mingguan": 30000,
+      "Membership Bulanan": 90000
+    }
+  },
+  "hok": {
+    "name": "Honor of Kings",
+    "items": {
+      "16 Tokens": 3500,
+      "80 Tokens": 16000,
+      "240 Tokens": 48000,
+      "400 Tokens": 79000,
+      "560 Tokens": 112000,
+      "830 Tokens": 159000,
+      "1245 Tokens": 239000,
+      "2508 Tokens": 479000,
+      "4180 Tokens": 799000,
+      "8360 Tokens": 1599000,
+      "Weekly Card": 16000,
+      "Weekly Card Plus": 49000
+    }
+  },
+  "mcgg": {
+    "name": "Magic Chess: Go Go",
+    "items": {
+      "5 Diamonds": 1500,
+      "86 Diamonds": 21500,
+      "172 Diamonds": 42500,
+      "257 Diamonds": 63500,
+      "514 Diamonds": 127000,
+      "706 Diamonds": 170000,
+      "1163 Diamonds": 310050,
+      "2010 Diamonds": 575939,
+      "4830 Diamonds": 1332980,
+      "6042 Diamonds": 1554798,
+      "Weekly Card": 28000
+    }
+  },
+  "roblox": {
+    "name": "Roblox (Robux)",
+    "items": {
+      "80 Robux": 17000,
+      "160 Robux": 33000,
+      "400 Robux": 79000,
+      "800 Robux": 155000,
+      "1700 Robux": 315000,
+      "4500 Robux": 785000,
+      "10000 Robux": 1560000,
+      "11000 Robux": 2042350,
+      "24000 Robux": 4097310
+    }
+  },
+  "valorant": {
+    "name": "Valorant",
+    "items": {
+      "475 VP": 55000,
+      "1000 VP": 112000,
+      "2050 VP": 224000,
+      "3650 VP": 389000,
+      "5350 VP": 559000,
+      "11000 VP": 1099000,
+      "16350 VP": 1601700,
+      "22000 VP": 2123300
+    }
+  },
+  "hsr": {
+    "name": "Honkai: Star Rail",
+    "items": {
+      "60 Oneiric Shard": 16000,
+      "300+30 Oneiric Shard": 79000,
+      "980+110 Oneiric Shard": 249000,
+      "1980+260 Oneiric Shard": 479000,
+      "3280+600 Oneiric Shard": 799000,
+      "6480+1600 Oneiric Shard": 1599000,
+      "Express Supply Pass": 79000
+    }
+  },
+  "codm": {
+    "name": "Call of Duty: Mobile",
+    "items": {
+      "31 CP": 5000,
+      "63 CP": 10000,
+      "128 CP": 20000,
+      "321 CP": 50000,
+      "645 CP": 100000,
+      "1373 CP": 200000,
+      "2060 CP": 300000,
+      "3564 CP": 500000,
+      "7656 CP": 950000,
+      "15312 CP": 2000000,
+      "38280 CP": 5000000,
+      "76560 CP": 10000000
+    }
+  },
+  "fcmobile": {
+    "name": "EA SPORTS FC Mobile",
+    "items": {
+      "40 FC Points": 6500,
+      "100 FC Points": 16000,
+      "500 FC Points": 79000,
+      "1050 FC Points": 159000,
+      "2200 FC Points": 329000,
+      "5750 FC Points": 799000,
+      "12000 FC Points": 1599000,
+      "Star Pass": 159000
+    }
+  },
+  "steam": {
+    "name": "Steam Wallet IDR",
+    "items": {
+      "Voucher Rp 12.000": 13500,
+      "Voucher Rp 45.000": 48500,
+      "Voucher Rp 60.000": 64500,
+      "Voucher Rp 90.000": 96000,
+      "Voucher Rp 120.000": 128000,
+      "Voucher Rp 250.000": 264000,
+      "Voucher Rp 400.000": 410000,
+      "Voucher Rp 600.000": 616000
+    }
+  },
+  "tiktok": {
+    "name": "TikTok Coins",
+    "items": {
+      "30 Coins": 5500,
+      "70 Coins": 12000,
+      "140 Coins": 24000,
+      "350 Coins": 59000,
+      "700 Coins": 118000,
+      "1400 Coins": 235000
+    }
+  },
+  "bigo": {
+    "name": "Bigo Live",
+    "items": {
+      "21 Diamonds": 7500,
+      "42 Diamonds": 15000,
+      "84 Diamonds": 30000,
+      "210 Diamonds": 75000,
+      "600 Diamonds": 210000
+    }
+  },
+  "netflix": {
+    "name": "Netflix Premium",
+    "items": {
+      "1 Bulan Mobile": 54000,
+      "1 Bulan Basic": 65000,
+      "1 Bulan Standard": 120000,
+      "1 Bulan Premium 4K": 186000
+    }
+  },
+  "vidio": {
+    "name": "Vidio Premier",
+    "items": {
+      "Platinum 7 Hari": 19000,
+      "Platinum 30 Hari": 39000,
+      "Diamond Mobile 30 Hari": 59000,
+      "Diamond All Device 30 Hari": 99000
+    }
+  },
+  "spotify": {
+    "name": "Spotify Premium",
+    "items": {
+      "Mini 7 Hari": 10500,
+      "Individual 1 Bulan": 54990,
+      "Individual 3 Bulan": 160000,
+      "Duo 1 Bulan": 71490
+    }
+  },
+  "wetv": {
+    "name": "WeTV VIP",
+    "items": {
+      "VIP 1 Bulan": 39000,
+      "VIP 3 Bulan": 99000,
+      "VIP 6 Bulan": 189000,
+      "VIP 12 Bulan": 329000
+    }
+  },
+  "discord": {
+    "name": "Discord Nitro",
+    "items": {
+      "Nitro Basic 1 Bulan": 45000,
+      "Nitro Basic 1 Tahun": 420000,
+      "Nitro Full 1 Bulan": 135000
+    }
+  },
+  "indihome": {
+    "name": "IndiHome",
+    "items": {}
+  },
+  "biznet": {
+    "name": "Biznet Home",
+    "items": {}
+  },
+  "firstmedia": {
+    "name": "First Media",
+    "items": {}
+  },
+  "myrepublic": {
+    "name": "MyRepublic",
+    "items": {}
+  },
+  "iconnet": {
+    "name": "ICONNET",
+    "items": {}
+  },
+  "xlhome": {
+    "name": "XL SATU / XL Home",
+    "items": {}
+  },
+  "cbn": {
+    "name": "CBN Fiber",
+    "items": {}
+  },
+  "mncplay": {
+    "name": "MNC Play",
+    "items": {}
+  },
+  "oxygen": {
+    "name": "Oxygen.id Home",
+    "items": {}
+  },
+  "telkomsel": {
+    "name": "Telkomsel",
+    "items": {
+      "Pulsa 5.000": 6200,
+      "Pulsa 10.000": 11200,
+      "Pulsa 25.000": 25800,
+      "Pulsa 50.000": 50500,
+      "Pulsa 100.000": 99500,
+      "Data 12 GB / 30 Hari": 55000
+    }
+  },
+  "byu": {
+    "name": "by.U",
+    "items": {
+      "Pulsa 10.000": 11000,
+      "Pulsa 25.000": 25500,
+      "Pulsa 50.000": 50000,
+      "Kuota 10 GB / 30 Hari": 36000,
+      "Kuota 20 GB / 30 Hari": 55000
+    }
+  },
+  "indosat": {
+    "name": "Indosat Ooredoo (IM3)",
+    "items": {
+      "Pulsa 5.000": 6000,
+      "Pulsa 10.000": 11000,
+      "Pulsa 25.000": 25500,
+      "Pulsa 50.000": 50000,
+      "Freedom Internet 15 GB": 52000
+    }
+  },
+  "tri": {
+    "name": "Tri (3) Indonesia",
+    "items": {
+      "Pulsa 5.000": 5900,
+      "Pulsa 10.000": 10900,
+      "Pulsa 25.000": 25300,
+      "Pulsa 50.000": 49800,
+      "Happy 18 GB / 30 Hari": 50000
+    }
+  },
+  "xl": {
+    "name": "XL Axiata",
+    "items": {
+      "Pulsa 5.000": 6200,
+      "Pulsa 10.000": 11200,
+      "Pulsa 25.000": 25800,
+      "Pulsa 50.000": 50500,
+      "Xtra Combo Flex M (20 GB)": 52000
+    }
+  },
+  "axis": {
+    "name": "AXIS",
+    "items": {
+      "Pulsa 5.000": 6000,
+      "Pulsa 10.000": 11000,
+      "Pulsa 25.000": 25400,
+      "Bronet 24 Jam 12 GB": 38000
+    }
+  },
+  "smartfren": {
+    "name": "Smartfren",
+    "items": {
+      "Pulsa 5.000": 5800,
+      "Pulsa 10.000": 10800,
+      "Pulsa 25.000": 25200,
+      "Kuota Nonstop 12 GB": 45000
+    }
+  },
+  "pln": {
+    "name": "PLN Listrik",
+    "items": {
+      "Token Rp 20.000": 21500,
+      "Token Rp 50.000": 51500,
+      "Token Rp 100.000": 101500
+    }
+  },
+  "pdam": {
+    "name": "PDAM (Air Minum)",
+    "items": {}
+  },
+  "bpjskes": {
+    "name": "BPJS Kesehatan",
+    "items": {}
+  },
+  "bpjstk": {
+    "name": "BPJS Ketenagakerjaan",
+    "items": {}
+  },
+  "pgn": {
+    "name": "Gas PGN",
+    "items": {}
+  },
+  "pascabayar": {
+    "name": "HP Pascabayar",
+    "items": {}
+  },
+  "pbb": {
+    "name": "Pajak PBB",
+    "items": {}
+  },
+  "multifinance": {
+    "name": "Angsuran & Multifinance",
+    "items": {}
+  },
+  "dana": {
+    "name": "DANA",
+    "items": {
+      "Saldo Rp 20.000": 21000,
+      "Saldo Rp 50.000": 51000,
+      "Saldo Rp 100.000": 101000
+    }
+  },
+  "gopay": {
+    "name": "GoPay",
+    "items": {
+      "Saldo Rp 20.000": 21200,
+      "Saldo Rp 50.000": 51200,
+      "Saldo Rp 100.000": 101200
+    }
+  },
+  "ovo": {
+    "name": "OVO",
+    "items": {
+      "Saldo Rp 20.000": 21500,
+      "Saldo Rp 50.000": 51500,
+      "Saldo Rp 100.000": 101500
+    }
+  },
+  "shopeepay": {
+    "name": "ShopeePay",
+    "items": {
+      "Saldo Rp 20.000": 21000,
+      "Saldo Rp 50.000": 51000,
+      "Saldo Rp 100.000": 101000
+    }
+  },
+  "linkaja": {
+    "name": "LinkAja",
+    "items": {
+      "Saldo Rp 20.000": 21200,
+      "Saldo Rp 50.000": 51200,
+      "Saldo Rp 100.000": 101200
+    }
+  }
+}
