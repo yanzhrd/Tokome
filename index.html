@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TOKOME - Top-Up Game, Aplikasi, Pulsa & Data Lengkap, E-Wallet, serta Tagihan dengan pembayaran aman via iPaymu.">
+    <meta name="theme-color" content="#070B14">
+    <title>TOKOME — Top-Up Digital, Pulsa Data &amp; E-Wallet Kilat</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo-tokome.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/style.css?v=13">
+</head>
+<body class="min-h-screen flex flex-col bg-[#070B14] text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Ambient Top Glow -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 h-[420px] -z-10 overflow-hidden">
+        <div class="mx-auto max-w-5xl h-full bg-[radial-gradient(ellipse_at_top,_rgba(79,70,229,0.22),_rgba(6,182,212,0.08)_45%,_transparent_75%)]"></div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-[#070B14]/85 backdrop-blur-xl border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3 sm:gap-5">
+            <a href="index.html" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+                <img src="assets/logo-tokome.svg" alt="Logo TOKOME" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700/80 p-1 shadow-md group-hover:border-indigo-400/60 transition">
+                <div class="leading-tight">
+                    <div class="font-extrabold tracking-tight text-white text-base">TOKOME</div>
+                    <div class="text-[11px] text-slate-400 hidden sm:block">Top-Up &amp; Tagihan Kilat</div>
+                </div>
+            </a>
+
+            <div class="flex-1 max-w-md hidden sm:block relative">
+                <svg aria-hidden="true" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                </svg>
+                <input id="search-input" type="search" maxlength="50" autocomplete="off"
+                    placeholder="Cari game, pulsa, e-wallet, PLN..."
+                    aria-label="Cari produk"
+                    class="w-full bg-slate-900/90 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl pl-10 pr-9 py-2 text-sm text-white placeholder-slate-400 outline-none transition">
+                <button id="search-clear-desktop" type="button" aria-label="Hapus pencarian"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white w-5 h-5 rounded-full items-center justify-center text-xs">✕</button>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-open-track" type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 hover:border-indigo-500/50 transition">
+                    <svg aria-hidden="true" class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span>Cek Pesanan</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 pt-5 pb-24 sm:py-8">
+        <!-- Order Status Banner (auto-shown when returning from iPaymu with ?order_id=...) -->
+        <div id="order-status-banner" class="hidden mb-6 rounded-2xl border p-4 sm:p-5 bg-slate-900/90 backdrop-blur"></div>
+
+
+        <!-- Game Promo Banners (popular games) -->
+        <section id="promo-banners" class="promo-section mb-6" aria-roledescription="carousel" aria-label="Promo game populer">
+            <div class="flex items-center justify-between gap-3 mb-2.5 px-0.5">
+                <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                    <span aria-hidden="true" class="inline-block w-1.5 h-4 rounded-full bg-gradient-to-b from-amber-300 to-rose-500"></span>
+                    Game Populer di Indonesia
+                </h2>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" id="promo-prev" class="promo-nav" aria-label="Banner sebelumnya">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button type="button" id="promo-next" class="promo-nav" aria-label="Banner berikutnya">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div id="promo-track" class="promo-track no-scrollbar" tabindex="0" aria-live="off">
+                <button type="button" class="promo-slide promo-mlbb" data-product-id="mlbb" aria-label="Top up Mobile Legends">
+                    <span class="promo-deco" aria-hidden="true"></span>
+                    <span class="promo-body">
+                        <span class="promo-tag">🔥 Paling Laris</span>
+                        <span class="promo-logo promo-logo-plain"><img src="assets/logos/mlbb.png" alt="Mobile Legends: Bang Bang" decoding="async"></span>
+                        <span class="promo-title">Top Up Diamond Mobile Legends</span>
+                        <span class="promo-sub">Isi Diamond untuk skin &amp; hero favoritmu.</span>
+                        <span class="promo-cta">Top Up Sekarang <span aria-hidden="true">→</span></span>
+                    </span>
+                </button>
+                <button type="button" class="promo-slide promo-ff" data-product-id="ff" aria-label="Top up Free Fire">
+                    <span class="promo-deco" aria-hidden="true"></span>
+                    <span class="promo-body">
+                        <span class="promo-tag">⚡ Booyah!</span>
+                        <span class="promo-logo promo-logo-plain promo-logo-ff"><img src="assets/logos/ff.svg" alt="Free Fire" decoding="async"></span>
+                        <span class="promo-title">Top Up Diamond Free Fire</span>
+                        <span class="promo-sub">Diamond &amp; membership untuk push rank.</span>
+                        <span class="promo-cta">Top Up Sekarang <span aria-hidden="true">→</span></span>
+                    </span>
+                </button>
+                <button type="button" class="promo-slide promo-pubgm" data-product-id="pubgm" aria-label="Top up PUBG Mobile">
+                    <span class="promo-deco" aria-hidden="true"></span>
+                    <span class="promo-body">
+                        <span class="promo-tag">🎯 Battle Royale</span>
+                        <span class="promo-logo promo-logo-plate promo-logo-pubgm"><img src="assets/logos/pubgm.svg" alt="PUBG Mobile" decoding="async"></span>
+                        <span class="promo-title">Top Up UC PUBG Mobile</span>
+                        <span class="promo-sub">UC &amp; Royale Pass untuk perlengkapan tempur.</span>
+                        <span class="promo-cta">Top Up Sekarang <span aria-hidden="true">→</span></span>
+                    </span>
+                </button>
+                <button type="button" class="promo-slide promo-hok" data-product-id="hok" aria-label="Top up Honor of Kings">
+                    <span class="promo-deco" aria-hidden="true"></span>
+                    <span class="promo-body">
+                        <span class="promo-tag">👑 MOBA Favorit</span>
+                        <span class="promo-logo promo-logo-plain"><img src="assets/logos/hok.png" alt="Honor of Kings" decoding="async"></span>
+                        <span class="promo-title">Top Up Token Honor of Kings</span>
+                        <span class="promo-sub">Token untuk skin dan item pilihanmu.</span>
+                        <span class="promo-cta">Top Up Sekarang <span aria-hidden="true">→</span></span>
+                    </span>
+                </button>
+                <button type="button" class="promo-slide promo-valorant" data-product-id="valorant" aria-label="Top up Valorant">
+                    <span class="promo-deco" aria-hidden="true"></span>
+                    <span class="promo-body">
+                        <span class="promo-tag">🎮 Tactical Shooter</span>
+                        <span class="promo-logo promo-logo-plain promo-logo-valorant"><img src="assets/logos/valorant.svg" alt="Valorant" decoding="async"></span>
+                        <span class="promo-title">Top Up Valorant Points</span>
+                        <span class="promo-sub">VP untuk skin senjata &amp; battle pass.</span>
+                        <span class="promo-cta">Top Up Sekarang <span aria-hidden="true">→</span></span>
+                    </span>
+                </button>
+                <button type="button" class="promo-slide promo-roblox" data-product-id="roblox" aria-label="Top up Roblox Robux">
+                    <span class="promo-deco" aria-hidden="true"></span>
+                    <span class="promo-body">
+                        <span class="promo-tag">🧱 Main Bareng Teman</span>
+                        <span class="promo-logo promo-logo-plain promo-logo-roblox"><img src="assets/logos/roblox.svg" alt="" decoding="async"><span class="promo-wordmark">Roblox</span></span>
+                        <span class="promo-title">Top Up Robux Roblox</span>
+                        <span class="promo-sub">Robux untuk item &amp; avatar keren.</span>
+                        <span class="promo-cta">Top Up Sekarang <span aria-hidden="true">→</span></span>
+                    </span>
+                </button>
+            </div>
+            <div id="promo-dots" class="promo-dots" role="tablist" aria-label="Pilih banner"></div>
+        </section>
+
+        <div id="catalog-view">
+            <!-- Mobile Search -->
+            <div class="sm:hidden relative mb-4">
+                <svg aria-hidden="true" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                </svg>
+                <input id="search-input-mobile" type="search" maxlength="50" autocomplete="off"
+                    placeholder="Cari game, pulsa, e-wallet, PLN..."
+                    aria-label="Cari produk"
+                    class="w-full bg-slate-900/90 border border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl pl-10 pr-9 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition">
+                <button id="search-clear-mobile" type="button" aria-label="Hapus pencarian"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white w-6 h-6 rounded-full items-center justify-center text-xs">✕</button>
+            </div>
+
+            <!-- Hero Section -->
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-[#0E1730] to-slate-900 border border-indigo-500/20 p-5 sm:p-8 lg:p-10 mb-7 shadow-xl">
+                <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
+                <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-600/15 blur-3xl"></div>
+
+                <div class="relative z-10 grid lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 px-3 py-1 rounded-full mb-3.5">
+                            <span>⚡</span>
+                            <span>Pembayaran Resmi via iPaymu</span>
+                        </span>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-3">
+                            Top-Up Game, Pulsa &amp; E-Wallet Kilat di
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-cyan-400">TOKOME</span>
+                        </h1>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mb-5">
+                            Pilih produk, masukkan ID tujuan, dan bayar aman dalam hitungan detik menggunakan QRIS, Virtual Account, E-Wallet, atau Kartu.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-300">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950/70 border border-slate-800">QRIS</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950/70 border border-slate-800">Virtual Account</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950/70 border border-slate-800">GoPay / ShopeePay</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950/70 border border-slate-800">Kartu Kredit / Debit</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 grid grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-3">
+                        <div class="rounded-2xl bg-slate-950/65 border border-slate-800/90 p-3 sm:p-3.5 flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0 text-base">✓</div>
+                            <div>
+                                <div class="text-xs sm:text-sm font-bold text-white">Transaksi Terverifikasi</div>
+                                <div class="text-[11px] text-slate-400 hidden sm:block">Checkout aman terenkripsi via iPaymu.</div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950/65 border border-slate-800/90 p-3 sm:p-3.5 flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/25 text-indigo-300 flex items-center justify-center shrink-0 text-base">⚡</div>
+                            <div>
+                                <div class="text-xs sm:text-sm font-bold text-white">30+ Layanan Instan</div>
+                                <div class="text-[11px] text-slate-400 hidden sm:block">Game populer, aplikasi, pulsa, PLN &amp; e-wallet.</div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950/65 border border-slate-800/90 p-3 sm:p-3.5 flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/25 text-cyan-300 flex items-center justify-center shrink-0 text-base">💬</div>
+                            <div>
+                                <div class="text-xs sm:text-sm font-bold text-white">Bantuan Cepat</div>
+                                <div class="text-[11px] text-slate-400 hidden sm:block">CS AI 24 jam &amp; Admin aktif 08:00–22:00 WIB.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Tabs -->
+            <nav aria-label="Kategori Produk" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0">
+                <button type="button" data-cat="all" class="cat-tab cat-tab-active">Semua</button>
+                <button type="button" data-cat="game" class="cat-tab">🎮 Game</button>
+                <button type="button" data-cat="aplikasi" class="cat-tab">📱 Aplikasi</button>
+                <button type="button" data-cat="pulsa" class="cat-tab">📶 Pulsa &amp; Data</button>
+                <button type="button" data-cat="ewallet" class="cat-tab">💳 E-Wallet</button>
+                <button type="button" data-cat="tagihan" class="cat-tab">🧾 Tagihan &amp; PLN</button>
+                <button type="button" data-cat="wifi" class="cat-tab">📡 WiFi Indonesia</button>
+            </nav>
+
+            <!-- Catalog Container -->
+            <div id="catalog-sections"></div>
+        </div>
+    </main>
+
+    <!-- Order Modal -->
+    <div id="order-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+        class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+        <div id="order-modal-panel" class="bg-slate-900 border-t sm:border border-slate-700/90 rounded-t-3xl sm:rounded-3xl w-full max-w-xl max-h-[92dvh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-slate-900">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="modal-icon" class="shrink-0"></div>
+                    <div class="min-w-0">
+                        <h3 id="modal-title" class="font-bold text-base sm:text-lg text-white truncate"></h3>
+                        <p id="modal-publisher" class="text-xs text-slate-400 truncate"></p>
+                    </div>
+                </div>
+                <button id="modal-close" type="button" aria-label="Tutup jendela pesanan"
+                    class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-lg leading-none transition shrink-0">✕</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="px-5 py-4 sm:px-6 sm:py-5 overflow-y-auto space-y-5 flex-1">
+                <div id="modal-unavailable-notice" class="hidden rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3.5 text-xs text-amber-200 leading-relaxed">
+                    <strong class="font-semibold text-amber-300">Segera Hadir:</strong> Layanan cek tagihan otomatis untuk produk ini sedang dalam tahap integrasi biller dan belum dapat dibeli saat ini.
+                </div>
+
+                <div>
+                    <label id="modal-id-label" for="modal-target-id" class="block text-xs font-semibold text-slate-200 mb-1.5"></label>
+                    <input id="modal-target-id" type="text" maxlength="40" autocomplete="off"
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                    <p id="modal-id-error" class="hidden mt-1.5 text-xs text-rose-400 font-medium"></p>
+                    <div id="modal-id-tutorial" class="mt-2.5"></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-200">Pilih Nominal / Paket</span>
+                        <span id="modal-items-count" class="text-[11px] text-slate-400"></span>
+                    </div>
+                    <div id="modal-items" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3.5 py-2.5 flex items-center gap-2.5 text-xs text-slate-400">
+                    <span class="text-cyan-400 shrink-0">🔒</span>
+                    <span>Metode pembayaran (QRIS, VA, E-Wallet, Kartu) dipilih di halaman aman iPaymu.</span>
+                </div>
+            </div>
+
+            <!-- Modal Sticky Footer -->
+            <div class="px-5 py-4 sm:px-6 border-t border-slate-800 bg-slate-900/95 shrink-0">
+                <div class="flex items-center justify-between text-xs mb-3">
+                    <span class="text-slate-400">Total Pembayaran</span>
+                    <span id="modal-selected-price" class="text-base font-extrabold text-emerald-400">Rp 0</span>
+                </div>
+                <button id="btn-proceed-checkout" type="button"
+                    class="w-full bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 disabled:from-slate-700 disabled:to-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-slate-950 font-extrabold py-3.5 px-4 rounded-2xl transition shadow-lg flex items-center justify-center gap-2 text-sm">
+                    <span id="btn-checkout-label">Lanjut ke Pembayaran</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track Order Modal -->
+    <div id="track-modal" role="dialog" aria-modal="true" aria-labelledby="track-modal-title"
+        class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+        <div id="track-modal-panel" class="bg-slate-900 border-t sm:border border-slate-700/90 rounded-t-3xl sm:rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 id="track-modal-title" class="font-bold text-base sm:text-lg text-white">Cek Status Pesanan</h3>
+                    <p class="text-xs text-slate-400">Masukkan kode pesanan TOKOME Anda.</p>
+                </div>
+                <button id="track-close" type="button" aria-label="Tutup cek pesanan"
+                    class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-lg leading-none transition">✕</button>
+            </div>
+
+            <form id="track-form" class="space-y-3">
+                <div>
+                    <label for="track-order-input" class="block text-xs font-semibold text-slate-300 mb-1.5">Kode Pesanan</label>
+                    <input id="track-order-input" type="text" maxlength="25" placeholder="Contoh: TKM-A1B2C3D4E5F67890"
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-4 py-2.5 text-sm font-mono uppercase text-white placeholder-slate-500 outline-none transition">
+                </div>
+                <button id="track-submit" type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-700 disabled:text-slate-400 text-white font-bold py-2.5 rounded-xl text-sm transition">
+                    Cek Status Sekarang
+                </button>
+            </form>
+
+            <div id="track-result" class="hidden mt-4"></div>
+        </div>
+    </div>
+
+    <!-- Floating CS AI -->
+    <div class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
+        <div id="cs-window" class="chat-window hidden-chat absolute bottom-16 right-0 w-[calc(100vw-2rem)] sm:w-96 max-w-sm bg-slate-900 border border-slate-700/90 rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="bg-gradient-to-r from-indigo-600 to-cyan-600 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 ring-4 ring-emerald-300/25"></span>
+                    <div>
+                        <div class="font-bold text-sm text-white leading-tight">CS AI TOKOME</div>
+                        <div id="cs-status-badge" class="text-[11px] text-white/90">Asisten otomatis • Aktif 24 jam</div>
+                    </div>
+                </div>
+                <button id="cs-close" type="button" aria-label="Tutup CS AI" class="w-7 h-7 rounded-lg hover:bg-white/15 text-white/90 hover:text-white flex items-center justify-center text-base leading-none transition">✕</button>
+            </div>
+            <div id="cs-messages" class="h-64 overflow-y-auto p-3.5 flex flex-col gap-2.5 bg-slate-950/70">
+                <div class="self-start bg-slate-800 border border-slate-700/80 text-slate-200 text-xs leading-relaxed px-3.5 py-2.5 rounded-2xl rounded-tl-sm max-w-[90%]">
+                    Halo! Saya Asisten AI TOKOME (balasan otomatis). Pilih topik cepat di bawah atau ketik pertanyaan Anda.
+                </div>
+            </div>
+            <div id="cs-quick-list" class="px-3 py-2 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-slate-800 bg-slate-900" aria-label="Pertanyaan cepat">
+                <button type="button" data-quick="Cara Top Up" class="cs-quick text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2.5 py-1 rounded-full whitespace-nowrap transition">Cara Top Up</button>
+                <button type="button" data-quick="Cek Pesanan" class="cs-quick text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2.5 py-1 rounded-full whitespace-nowrap transition">Cek Pesanan</button>
+                <button type="button" data-quick="Metode Pembayaran" class="cs-quick text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2.5 py-1 rounded-full whitespace-nowrap transition">Metode Pembayaran</button>
+                <button type="button" data-quick="Produk Belum Tersedia" class="cs-quick text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2.5 py-1 rounded-full whitespace-nowrap transition">Produk Belum Tersedia</button>
+                <button type="button" data-quick="Kendala Pembayaran" class="cs-quick text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2.5 py-1 rounded-full whitespace-nowrap transition">Kendala Pembayaran</button>
+                <button type="button" data-quick="Hubungi Admin" class="cs-quick text-[11px] bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 px-2.5 py-1 rounded-full whitespace-nowrap transition">Hubungi Admin</button>
+            </div>
+            <form id="cs-form" class="p-2.5 border-t border-slate-800 flex gap-2 bg-slate-900">
+                <input id="cs-input" type="text" maxlength="200" placeholder="Tulis pertanyaan..." aria-label="Pesan ke CS AI"
+                    class="flex-1 bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none transition">
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">Kirim</button>
+            </form>
+        </div>
+
+        <button id="cs-toggle" type="button" aria-label="Buka CS / Bantuan"
+            class="bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold px-4 py-3 rounded-full shadow-xl shadow-indigo-950/60 flex items-center gap-2 transition active:scale-95">
+            <span aria-hidden="true">💬</span>
+            <span class="text-sm hidden sm:inline">CS / Bantuan</span>
+        </button>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] max-w-[90vw] bg-slate-800/95 backdrop-blur border border-slate-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300 text-center"></div>
+
+    <footer class="border-t border-slate-800/80 pt-7 pb-24 sm:pb-8 px-4 text-xs text-slate-400 mt-auto">
+        <div class="max-w-7xl mx-auto grid gap-6 md:grid-cols-12 md:items-start">
+            <div class="md:col-span-4 flex flex-col items-center md:items-start gap-2 text-center md:text-left">
+                <div class="flex items-center gap-2">
+                    <img src="assets/logo-tokome.svg" alt="" class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 p-0.5">
+                    <span class="font-extrabold text-white text-sm">TOKOME</span>
+                </div>
+                <p class="text-slate-500 leading-relaxed max-w-xs">Top-Up Game, Aplikasi, Pulsa &amp; Data, E-Wallet, serta Tagihan. Pembayaran aman via iPaymu.</p>
+            </div>
+
+            <div class="md:col-span-5 flex flex-col items-center md:items-start gap-2.5">
+                <div class="font-bold text-slate-200 text-xs uppercase tracking-wider">Metode Pembayaran</div>
+                <ul class="pay-logos" aria-label="Channel pembayaran yang didukung">
+                    <li class="pay-logo" title="QRIS"><img src="assets/payments/qris.svg" alt="QRIS" loading="lazy" decoding="async"></li>
+                    <li class="pay-logo" title="DANA (via QRIS)"><img src="assets/logos/dana.svg" alt="DANA" loading="lazy" decoding="async"></li>
+                    <li class="pay-logo" title="OVO (via QRIS)"><img src="assets/logos/ovo.svg" alt="OVO" loading="lazy" decoding="async"></li>
+                    <li class="pay-logo" title="GoPay (via QRIS)"><img src="assets/logos/gopay.svg" alt="GoPay" loading="lazy" decoding="async"></li>
+                    <li class="pay-logo" title="ShopeePay"><img src="assets/logos/shopeepay.svg" alt="ShopeePay" loading="lazy" decoding="async"></li>
+                    <li class="pay-logo" title="Visa"><img src="assets/payments/visa.svg" alt="Visa" loading="lazy" decoding="async"></li>
+                    <li class="pay-logo" title="Mastercard"><img src="assets/payments/mastercard.svg" alt="Mastercard" loading="lazy" decoding="async"></li>
+                    <li class="pay-logo pay-logo-icon" title="Virtual Account berbagai bank">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="1.8" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-6 9 6M5 10v8m4.5-8v8m5-8v8M19 10v8M3 20h18"/></svg>
+                        <span class="pay-logo-label">Virtual<br>Account</span>
+                    </li>
+                </ul>
+                <p class="text-[11px] text-slate-500 leading-relaxed text-center md:text-left max-w-md">Metode dipilih di halaman aman iPaymu. QRIS bisa dibayar dari aplikasi DANA, OVO, GoPay, ShopeePay, dan aplikasi berlogo QRIS lainnya. Ketersediaan ShopeePay dan kartu mengikuti pengaturan akun iPaymu.</p>
+            </div>
+
+            <div class="md:col-span-3 flex flex-col items-center md:items-start gap-2.5">
+                <div class="font-bold text-slate-200 text-xs uppercase tracking-wider">Bantuan</div>
+                <button type="button" id="footer-contact-us" class="footer-link inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-cyan-200 underline underline-offset-4 decoration-cyan-400/40 hover:decoration-cyan-300 transition">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8m-8 4h5m8-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Contact Us
+                </button>
+                <p class="text-[11px] text-slate-500 text-center md:text-left">Chat dengan Asisten AI TOKOME (otomatis, 24 jam).</p>
+                <button type="button" id="footer-track" class="footer-link text-xs font-semibold text-slate-300 hover:text-white underline underline-offset-4 decoration-slate-600 transition">Cek Status Pesanan</button>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-6 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+            <span>© 2026 TOKOME Digital Top-Up. Semua hak dilindungi.</span>
+            <span class="text-slate-500">Pembayaran aman via iPaymu • Dilindungi enkripsi HTTPS</span>
+        </div>
+    </footer>
+
+    <script src="assets/app.js?v=13" defer></script>
+</body>
+</html>
