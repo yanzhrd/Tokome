@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="tkmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="tkmDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3730A3"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+  </defs>
+  <polygon points="18,34 32,20 96,20 110,34 96,48 32,48" fill="url(#tkmGrad)"/>
+  <polygon points="18,34 32,20 38,34 32,48" fill="url(#tkmDark)" opacity="0.6"/>
+  <polygon points="110,34 96,20 90,34 96,48" fill="url(#tkmDark)" opacity="0.4"/>
+  <polygon points="50,48 78,48 78,96 64,112 50,96" fill="url(#tkmGrad)"/>
+  <polygon points="68,36 52,69 64,69 59,94 78,61 65,61" fill="#FFFFFF"/>
+</svg>

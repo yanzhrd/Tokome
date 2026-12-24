@@ -1,0 +1,475 @@
+/* TOKOME Custom Styles v12 */
+:root {
+    color-scheme: dark;
+}
+
+body {
+    background-color: #070B14;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+::-webkit-scrollbar-track {
+    background: #0b1120;
+}
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Hide scrollbar for horizontal pill strips on mobile */
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Category Tabs */
+.cat-tab {
+    padding: 0.55rem 1rem;
+    border-radius: 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background-color: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(51, 65, 85, 0.75);
+    color: #cbd5e1;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.cat-tab:hover {
+    border-color: rgba(99, 102, 241, 0.65);
+    color: #ffffff;
+}
+.cat-tab-active {
+    background: linear-gradient(135deg, #4f46e5, #0891b2);
+    border-color: rgba(129, 140, 248, 0.85);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.7);
+}
+
+/* Product Cards */
+.product-card {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.product-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(99, 102, 241, 0.55);
+    box-shadow: 0 14px 28px -12px rgba(79, 70, 229, 0.35);
+    background-color: rgba(15, 23, 42, 1);
+}
+.product-card:focus-visible,
+.nominal-btn:focus-visible,
+.cat-tab:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 2px;
+}
+
+.app-icon-wrap {
+    box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.65);
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 7.25rem;
+    height: 3.25rem;
+}
+.product-card .app-icon-wrap {
+    width: 100%;
+}
+.product-card .app-icon-full {
+    width: 3.25rem;
+}
+.app-icon-wrap > svg {
+    width: 3rem;
+    height: 3rem;
+}
+.app-icon-light {
+    background-color: #ffffff;
+    padding: 4px 6px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+}
+.app-icon-dark {
+    background-color: #0f172a;
+    padding: 4px 6px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+}
+.app-icon-full {
+    background-color: #0f172a;
+    padding: 0;
+    width: 3.25rem;
+    height: 3.25rem;
+}
+.app-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+.app-icon-full .app-icon-img {
+    object-fit: cover;
+}
+
+/* Chat Window Transition */
+.chat-window {
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.chat-window.hidden-chat {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    pointer-events: none;
+}
+
+/* Loading Spinner */
+@keyframes tokome-spin {
+    to { transform: rotate(360deg); }
+}
+.tokome-spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 9999px;
+    display: inline-block;
+    animation: tokome-spin 0.65s linear infinite;
+}
+
+/* ===== Game Promo Banners (v13) ===== */
+.promo-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 4px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+}
+.promo-track:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 2px;
+    border-radius: 1.25rem;
+}
+.promo-slide {
+    position: relative;
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    min-height: 188px;
+    border-radius: 1.35rem;
+    overflow: hidden;
+    text-align: left;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.8);
+    isolation: isolate;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+}
+@media (min-width: 640px) {
+    .promo-slide { flex-basis: 48%; min-height: 220px; }
+}
+@media (min-width: 1024px) {
+    .promo-slide { flex-basis: calc((100% - 28px) / 3); min-height: 236px; }
+}
+.promo-slide:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 26px 44px -18px rgba(0, 0, 0, 0.9);
+}
+.promo-slide:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 2px;
+}
+.promo-slide[hidden] { display: none; }
+
+/* shine sweep */
+.promo-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 48%, transparent 62%);
+    transform: translateX(-120%);
+    transition: transform 0.8s ease;
+}
+.promo-slide:hover::after { transform: translateX(120%); }
+
+.promo-deco {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+.promo-body {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    height: 100%;
+    padding: 16px 18px 18px;
+}
+.promo-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+}
+.promo-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 58px;
+    margin-top: 4px;
+}
+.promo-logo img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: 240px;
+    object-fit: contain;
+}
+.promo-logo-plate {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 5px 10px;
+    box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.7);
+}
+.promo-logo-pubgm { height: 64px; }
+.promo-logo-valorant { height: 66px; }
+.promo-logo-roblox img { height: 50px; width: 50px; }
+.promo-wordmark {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.promo-title {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-top: 4px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.promo-sub {
+    font-size: 12px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.86);
+}
+.promo-cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 13px;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s ease;
+}
+.promo-slide:hover .promo-cta { transform: translateX(2px); }
+
+/* Mobile Legends: deep blue + gold */
+.promo-mlbb { background: radial-gradient(120% 120% at 100% 0%, #1d4ed8 0%, #172554 45%, #0b1026 100%); }
+.promo-mlbb .promo-deco {
+    background:
+        radial-gradient(circle at 88% 30%, rgba(251, 191, 36, 0.38) 0, rgba(251, 191, 36, 0) 34%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 18px);
+}
+.promo-mlbb .promo-deco::before {
+    content: "";
+    position: absolute;
+    right: -40px; bottom: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 18px solid rgba(251, 191, 36, 0.18);
+}
+.promo-mlbb .promo-cta { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #1c1917; }
+
+/* Free Fire: fiery orange / red */
+.promo-ff { background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 45%, #f97316 100%); }
+.promo-ff .promo-deco {
+    background:
+        radial-gradient(circle at 85% 80%, rgba(253, 224, 71, 0.45) 0, rgba(253, 224, 71, 0) 38%),
+        repeating-linear-gradient(-60deg, rgba(0, 0, 0, 0.10) 0 14px, transparent 14px 34px);
+}
+.promo-ff .promo-logo-ff {
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 12px;
+    padding: 8px 12px;
+    height: 50px;
+}
+.promo-ff .promo-cta { background: #111827; color: #fde68a; }
+
+/* PUBG Mobile: military olive + amber */
+.promo-pubgm { background: linear-gradient(140deg, #1c1917 0%, #3f3f1f 50%, #854d0e 100%); }
+.promo-pubgm .promo-deco {
+    background:
+        radial-gradient(circle at 90% 20%, rgba(250, 204, 21, 0.35) 0, rgba(250, 204, 21, 0) 36%),
+        repeating-linear-gradient(45deg, rgba(250, 204, 21, 0.06) 0 10px, transparent 10px 26px);
+}
+.promo-pubgm .promo-deco::before {
+    content: "";
+    position: absolute;
+    right: 22px; top: 22px;
+    width: 70px; height: 70px;
+    border: 2px solid rgba(250, 204, 21, 0.45);
+    border-radius: 50%;
+    box-shadow: 0 0 0 10px rgba(250, 204, 21, 0.08);
+}
+.promo-pubgm .promo-cta { background: linear-gradient(135deg, #fde047, #f59e0b); color: #1c1917; }
+
+/* Honor of Kings: royal navy + gold */
+.promo-hok { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #3b2f0b 100%); }
+.promo-hok .promo-deco {
+    background:
+        radial-gradient(circle at 80% 40%, rgba(234, 179, 8, 0.32) 0, rgba(234, 179, 8, 0) 40%),
+        conic-gradient(from 200deg at 100% 100%, rgba(250, 204, 21, 0.14), transparent 30%, rgba(250, 204, 21, 0.10) 60%, transparent);
+}
+.promo-hok .promo-cta { background: linear-gradient(135deg, #fef3c7, #eab308); color: #1c1917; }
+
+/* Valorant: crimson + charcoal, angular */
+.promo-valorant { background: linear-gradient(120deg, #0f1923 0%, #1f2937 50%, #ff4655 140%); }
+.promo-valorant .promo-deco {
+    background:
+        linear-gradient(135deg, transparent 62%, rgba(255, 70, 85, 0.55) 62%, rgba(255, 70, 85, 0.55) 70%, transparent 70%),
+        linear-gradient(135deg, transparent 76%, rgba(255, 255, 255, 0.10) 76%, rgba(255, 255, 255, 0.10) 80%, transparent 80%);
+}
+.promo-valorant .promo-cta { background: #ff4655; color: #ffffff; }
+
+/* Roblox: bright blue with block pattern */
+.promo-roblox { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #38bdf8 120%); }
+.promo-roblox .promo-deco {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+    background-size: 28px 28px;
+}
+.promo-roblox .promo-deco::before {
+    content: "";
+    position: absolute;
+    right: -20px; top: -24px;
+    width: 110px; height: 110px;
+    background: rgba(255, 255, 255, 0.12);
+    transform: rotate(14deg);
+    border-radius: 14px;
+}
+.promo-roblox .promo-cta { background: #ffffff; color: #1d4ed8; }
+
+.promo-nav {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(51, 65, 85, 0.9);
+    color: #cbd5e1;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.promo-nav:hover { background: #1e293b; color: #fff; border-color: rgba(99, 102, 241, 0.6); }
+.promo-nav:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+
+.promo-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 4px;
+}
+.promo-dot {
+    width: 7px; height: 7px;
+    border-radius: 9999px;
+    background: #334155;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+.promo-dot-active {
+    width: 22px;
+    background: linear-gradient(90deg, #818cf8, #22d3ee);
+}
+.promo-dot:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .promo-track { scroll-behavior: auto; }
+    .promo-slide, .promo-slide::after { transition: none; }
+}
+
+/* ===== Footer payment logos (v13) ===== */
+.pay-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+@media (min-width: 768px) {
+    .pay-logos { justify-content: flex-start; }
+}
+.pay-logo {
+    height: 38px;
+    min-width: 64px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.6);
+}
+.pay-logo img {
+    display: block;
+    height: 22px;
+    width: auto;
+    max-width: 78px;
+    object-fit: contain;
+}
+.pay-logo-icon { gap: 6px; padding: 4px 10px; }
+.pay-logo-label {
+    font-size: 10px;
+    line-height: 1.05;
+    font-weight: 800;
+    color: #1e3a8a;
+    text-align: left;
+}
+.footer-link:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; border-radius: 4px; }
+
+/* ===== Chat quick actions (v13) ===== */
+.cs-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 9999px;
+    background: rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(129, 140, 248, 0.45);
+    color: #c7d2fe;
+    transition: background-color 0.18s ease;
+}
+.cs-action:hover { background: rgba(99, 102, 241, 0.32); }
