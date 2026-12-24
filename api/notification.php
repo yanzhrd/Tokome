@@ -198,6 +198,7 @@ if ($txStatusCode === 1 || $txStatusCode === 6 || $statusCode === 1 || $statusTe
     $order['status'] = 'paid';
 } elseif ($txStatusCode === 3 || $statusText === 'refund') {
     $order['status'] = 'failed';
+    $order['ipaymu_refunded'] = true;
 } elseif (
     in_array($txStatusCode, [-2, 2, 4, 5], true) ||
     in_array($statusCode, [-2, 2, 4, 5], true) ||
@@ -240,6 +241,16 @@ if (($order['status'] ?? '') === 'paid') {
         digiflazz_fulfill_paid_order($orderId);
     } catch (\Throwable $e) {
         digiflazz_log($orderId . ' kesalahan saat pengiriman otomatis.');
+    }
+}
+
+// Periksa refund DOMPETME (hanya pesanan pengguna login yang gagal dikirim / di-refund iPaymu).
+if (!empty($order['user_id'])) {
+    require_once __DIR__ . '/wallet.php';
+    try {
+        wallet_sync_order_refund($orderId);
+    } catch (\Throwable $e) {
+        wallet_log($orderId . ' kesalahan saat memeriksa refund.');
     }
 }
 

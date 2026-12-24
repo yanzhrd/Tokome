@@ -17,4 +17,13 @@ return [
     'digiflazz_api_key'        => 'ISI_API_KEY_DIGIFLAZZ',
     'digiflazz_testing'        => true,  // true = mode testing Digiflazz (tidak memotong saldo). Ubah ke false untuk transaksi asli.
     'digiflazz_webhook_secret' => 'ISI_SECRET_WEBHOOK_DIGIFLAZZ', // Secret yang sama dengan yang diisi di webhook Digiflazz
+
+    // ------------------------------------------------------------------
+    // Login dengan Google (opsional)
+    // Client ID dari Google Cloud Console > Google Auth Platform > Clients
+    // (tipe: Web application). Contoh bentuk: 1234567890-abc.apps.googleusercontent.com
+    // Biarkan ISI_GOOGLE_CLIENT_ID jika login Google belum dipakai; website tetap berjalan
+    // dan tombol login menampilkan "Login Google belum diatur".
+    // ------------------------------------------------------------------
+    'google_client_id'         => 'ISI_GOOGLE_CLIENT_ID',
 ];

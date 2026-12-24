@@ -67,4 +67,11 @@ if ($result !== 'updated') {
     digiflazz_log($refId . ' webhook diabaikan: ' . (string) $result);
 }
 
+require_once __DIR__ . '/wallet.php';
+try {
+    wallet_sync_order_refund($refId);
+} catch (\Throwable $e) {
+    wallet_log($refId . ' kesalahan saat memeriksa refund.');
+}
+
 out(200, ['ok' => true]);
